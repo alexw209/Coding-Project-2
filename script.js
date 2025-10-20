@@ -33,3 +33,28 @@ async function fetchProductsAsync() {
         handleError(error);
     }
 }
+
+// Step 5: Display products
+function displayProducts(products) {
+    const container = document.getElementById("product-container");
+    container.innerHTML = "";
+    const productsToShow = products.slice(0, 5);
+    
+    productsToShow.forEach(product => {
+        const {name, price, image} = product.fields;
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+            <img src="${image[0].url}" alt="${name}" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">${name}</h3>
+                <p class="product-price">$${(price / 100).toFixed(2)}</p>
+            </div>
+        `;
+        
+        container.appendChild(card);
+    });
+}
+
+fetchProductsThen();
+fetchProductsAsync();
