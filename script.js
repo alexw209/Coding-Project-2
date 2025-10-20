@@ -56,5 +56,20 @@ function displayProducts(products) {
     });
 }
 
+// Step 6: Error handling function
+function handleError(error) {
+    console.error("An error occurred:", error.message);
+    
+    const container = document.getElementById("product-container");
+    container.innerHTML = `
+        <div class="error">
+            <h2>Error Loading Products</h2>
+            <p>An error occurred: ${error.message}</p>
+            <p>Please try again later.</p>
+        </div>
+    `;
+}
+
+// Step 7: Call both functions
 fetchProductsThen();
 fetchProductsAsync();
